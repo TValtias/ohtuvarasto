@@ -2,6 +2,7 @@
 <html lang="fi">
   <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Varastot</title>
   </head>
   <body>
@@ -10,16 +11,16 @@
       <p role="alert">{{ error }}</p>
     {% endif %}
 
-    <h2>Luo varasto</h2>
+    <h2>Luo uusi varasto</h2>
     <form action="{{ url_for('create_warehouse') }}" method="post">
       <label for="name">Nimi</label>
-      <input id="name" name="name" required>
+      <input id="name" name="name" type="text" required>
       <label for="capacity">Tilavuus</label>
       <input id="capacity" name="capacity" type="number" min="0" step="any" required>
       <button type="submit">Luo varasto</button>
     </form>
 
-    <h2>Varastot saldoineen</h2>
+    <h2>Varastojen saldo</h2>
     {% if warehouses %}
       <ul>
         {% for warehouse in warehouses %}
@@ -42,7 +43,7 @@
         {% endfor %}
       </ul>
     {% else %}
-      <p>Varastoja ei ole vielä luotu.</p>
+      <p>Ei vielä varastoja.</p>
     {% endif %}
   </body>
 </html>
